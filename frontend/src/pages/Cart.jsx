@@ -75,7 +75,7 @@ const {products, currency, cartItems, updateQuantity, navigate} = useContext(Sho
                     <div className="flex items-center border border-premium bg-gray-50 dark:bg-gray-900 rounded-xl h-9 overflow-hidden">
                       <button 
                         onClick={() => updateQuantity(item._id, item.size, Math.max(1, item.quantity - 1))}
-                        className="px-3 h-full hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 transition font-medium"
+                        className="px-3 h-full hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 transition font-medium focus:outline-none"
                         aria-label="Decrease quantity"
                       >
                         -
@@ -85,7 +85,7 @@ const {products, currency, cartItems, updateQuantity, navigate} = useContext(Sho
                       </span>
                       <button 
                         onClick={() => updateQuantity(item._id, item.size, item.quantity + 1)}
-                        className="px-3 h-full hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 transition font-medium"
+                        className="px-3 h-full hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 transition font-medium focus:outline-none"
                         aria-label="Increase quantity"
                       >
                         +
@@ -95,7 +95,7 @@ const {products, currency, cartItems, updateQuantity, navigate} = useContext(Sho
                     {/* Delete Item Button */}
                     <button 
                       onClick={() => updateQuantity(item._id, item.size, 0)}
-                      className="p-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/20 text-gray-400 hover:text-red-500 transition duration-200"
+                      className="p-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/20 text-gray-400 hover:text-red-500 transition duration-200 focus:outline-none"
                       aria-label="Remove item"
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,16 +109,17 @@ const {products, currency, cartItems, updateQuantity, navigate} = useContext(Sho
           </div>
 
           {/* Sticky Cart Summary Panel */}
-          <div className="w-full lg:w-[380px] bg-premium-card border-premium rounded-2xl p-6 shadow-premium lg:sticky lg:top-24">
+          <div className="w-full lg:w-[380px] lg:sticky lg:top-24 space-y-4">
             <CartTotal />
-            <div className="mt-8">
-              <button 
-                onClick={() => navigate('/place-order')} 
-                className="w-full bg-black dark:bg-white text-white dark:text-black font-semibold tracking-wider text-sm py-4 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 uppercase cursor-pointer"
-              >
-                Proceed To Checkout
-              </button>
-            </div>
+            <button 
+              onClick={() => navigate('/place-order')} 
+              className="w-full bg-black dark:bg-white text-white dark:text-black font-bold tracking-wider text-sm py-4 rounded-2xl shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 uppercase cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:outline-none"
+            >
+              <span>Proceed To Checkout</span>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
           </div>
 
         </div>

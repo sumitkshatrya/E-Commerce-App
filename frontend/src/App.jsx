@@ -16,18 +16,15 @@ import SupportAssistant from './components/SupportAssistant'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Verify from './pages/Verify'
-import { useContext } from 'react'
-import { ShopContext } from './context/ShopContext'
 import Profile from './pages/Profile'
+import Address from './pages/Address'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
 
 
 const App = () => {
-  const { theme } = useContext(ShopContext)
-
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col w-full bg-[var(--bg-app)] overflow-x-hidden">
       <ToastContainer
         position="top-right"
         autoClose={3000}
@@ -37,13 +34,13 @@ const App = () => {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-        theme={theme === 'dark' ? 'dark' : 'light'}
+        theme="light"
         toastClassName="!font-sans !text-sm !rounded-xl !shadow-lg"
       />
       <ScrollToTop />
       <Navbar />
       <SearchBar />
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collection" element={<Collection />} />
@@ -56,6 +53,7 @@ const App = () => {
           <Route path="/orders" element={<Orders />} />
           <Route path="/verify" element={<Verify />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/address" element={<Address />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
         </Routes>

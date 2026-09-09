@@ -6,13 +6,6 @@ import axios from 'axios'
 export const ShopContext = createContext();
 const pendingCartActionKey = 'pendingCartAction';
 
-const getInitialTheme = () => {
-  const stored = localStorage.getItem('theme');
-  if (stored) return stored;
-  // Detect system preference on first load
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
-
 const ShopContextProvider = (props) => {
 
   const currency = '$';
@@ -23,22 +16,13 @@ const ShopContextProvider = (props) => {
   const [cartItems, setCartItems] = useState({});
   const [products, setProducts] = useState([])
   const [token, setToken] = useState('')
-  const [theme, setTheme] = useState(getInitialTheme)
   const navigate = useNavigate()
   const location = useLocation()
 
-   useEffect(() => {
-     if (theme === 'dark') {
-       document.documentElement.classList.add('dark');
-     } else {
-       document.documentElement.classList.remove('dark');
-     }
-     localStorage.setItem('theme', theme);
-   }, [theme]);
-
-   const toggleTheme = () => {
-     setTheme(prev => prev === 'light' ? 'dark' : 'light');
-   };
+  useEffect(() => {
+    document.documentElement.classList.remove('dark');
+    localStorage.removeItem('theme');
+  }, []);
 
    const getCurrentPath = () => `${location.pathname}${location.search}${location.hash}`;
 
@@ -218,7 +202,7 @@ const ShopContextProvider = (props) => {
 
     const value = {
         products, currency, delivery_fee, search, setSearch, showSearch, setShowSearch, cartItems, setCartItems, addToCart, getCartCount,updateQuantity,
-        getCartAmount, navigate, backendUrl, setToken, token, theme, toggleTheme, resolvePendingCartAction, getPendingCartAction
+        getCartAmount, navigate, backendUrl, setToken, token, resolvePendingCartAction, getPendingCartAction
     }
 
 

@@ -19,18 +19,15 @@ import { ToastContainer } from "react-toastify";
 const App = () => {
   const [token, setToken] = useState(localStorage.getItem("token") || "");
   const [isOpen, setIsOpen] = useState(false);
-  const [adminTheme, setAdminTheme] = useState(
-    localStorage.getItem("adminTheme") || "light"
-  );
 
   useEffect(() => {
     localStorage.setItem("token", token);
   }, [token]);
 
   useEffect(() => {
-    localStorage.setItem("adminTheme", adminTheme);
-    document.documentElement.dataset.adminTheme = adminTheme;
-  }, [adminTheme]);
+    localStorage.removeItem("adminTheme");
+    document.documentElement.dataset.adminTheme = "light";
+  }, []);
 
   return (
     <div className="bg-admin-bg min-h-screen">
@@ -42,15 +39,13 @@ const App = () => {
         <div className="flex h-screen overflow-hidden">
           <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
 
-          <div className="flex-1 flex flex-col">
+          <div className="flex-1 flex flex-col min-w-0">
             <Navbar
               setToken={setToken}
               setIsOpen={setIsOpen}
-              adminTheme={adminTheme}
-              setAdminTheme={setAdminTheme}
             />
 
-            <div className="flex-1 overflow-y-auto p-4 md:p-8">
+            <div className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-8 min-w-0">
               <div className="max-w-7xl mx-auto">
                 <Routes>
                   <Route path="/add" element={<Add token={token} />} />

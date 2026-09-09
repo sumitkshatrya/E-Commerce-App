@@ -1,91 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   color-scheme: light;
-  --admin-bg: #f4f5f7;
+  --admin-bg: #f8fafc;
   --admin-surface: #ffffff;
-  --admin-surface-muted: #f8fafc;
-  --admin-border: #e5e7eb;
+  --admin-surface-muted: #f1f5f9;
+  --admin-border: rgba(226, 232, 240, 0.9);
   --admin-text: #0f172a;
   --admin-muted: #64748b;
-  --admin-accent: #111827;
+  --admin-accent: #0f172a;
   --admin-accent-contrast: #ffffff;
-  --admin-hover: #f3f4f6;
+  --admin-hover: #f1f5f9;
   --admin-warning: #f59e0b;
-  --admin-success: #16a34a;
+  --admin-success: #10b981;
 }
 
-:root[data-admin-theme="dark"] {
-  color-scheme: dark;
-  --admin-bg: #0b1220;
-  --admin-surface: #0f1a2d;
-  --admin-surface-muted: #0b162a;
-  --admin-border: rgba(148, 163, 184, 0.18);
-  --admin-text: #e5e7eb;
-  --admin-muted: rgba(148, 163, 184, 0.85);
-  --admin-accent: #e5e7eb;
-  --admin-accent-contrast: #0b1220;
-  --admin-hover: rgba(148, 163, 184, 0.12);
-  --admin-warning: #fbbf24;
-  --admin-success: #22c55e;
-}
-
-
-* {
-  font-family: 'Inter', sans-serif;
+*,
+*::before,
+*::after {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: var(--admin-bg);
+  background-color: var(--admin-bg);
   color: var(--admin-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+*:focus,
+*:focus-visible {
+  outline: none !important;
 }
 
-select,
-input,
-textarea {
-  border: 1px solid var(--admin-border);
-  outline-color: var(--admin-accent);
-  border-radius: 12px;
-  background-color: var(--admin-surface);
+/* Custom Executive Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.8);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.9);
 }
 
-input:focus,
-select:focus,
-textarea:focus,
-button:focus-visible {
-  outline: 2px solid rgba(17, 24, 39, 0.16);
-  outline-offset: 2px;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.active {
-  background-color: var(--admin-accent);
-  color: var(--admin-accent-contrast);
-  border-color: var(--admin-accent);
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @layer components {
   .admin-shell-card {
-    @apply rounded-[24px] border border-admin-border bg-admin-surface shadow-[0_10px_30px_rgba(15,23,42,0.04)];
+    @apply rounded-3xl border border-gray-200/80 bg-white shadow-[0_4px_25px_-4px_rgba(15,23,42,0.03)];
   }
 
   .section-title {
-    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-admin-muted;
+    @apply text-[11px] font-bold uppercase tracking-[0.22em] text-gray-400;
   }
 
   .status-pill {
-    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em];
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em];
   }
 }
-

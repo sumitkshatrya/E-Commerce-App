@@ -1,4 +1,12 @@
 import mongoose from 'mongoose'
+import dns from 'dns'
+
+// Fallback to Google DNS to fix querySrv ECONNREFUSED issues with local ISP DNS resolvers
+try {
+    dns.setServers(['8.8.8.8', '8.8.4.4']);
+} catch (err) {
+    // ignore if environment restricts custom DNS servers
+}
 
 const connectDB = async ()=>{
     try {

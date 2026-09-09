@@ -1,7 +1,7 @@
 import Title from '../components/Title'
 import CartTotal from '../components/CartTotal'
 import { assets } from '../assets/assets'
-import { useContext, useState } from 'react'
+import { useContext, useState, useEffect } from 'react'
 import { ShopContext } from '../context/ShopContext'
 import axios from 'axios'
 import { toast } from 'react-toastify'
@@ -10,6 +10,7 @@ const PlaceOrder = () => {
 
   const [method, setMethod] = useState('cod');
   const {navigate, backendUrl, token, cartItems, setCartItems, getCartAmount, delivery_fee, products } = useContext(ShopContext)
+  const [savedAddresses, setSavedAddresses] = useState([]);
   const [formData, setFormData] = useState({
     firstName:'',
     lastName:'',
@@ -21,6 +22,47 @@ const PlaceOrder = () => {
     country:'',
     phone:''
   })
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('user_saved_addresses');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        setSavedAddresses(parsed);
+        const defaultAddr = parsed.find((a) => a.isDefault) || parsed[0];
+        if (defaultAddr) {
+          setFormData((prev) => ({
+            ...prev,
+            firstName: prev.firstName || defaultAddr.firstName || '',
+            lastName: prev.lastName || defaultAddr.lastName || '',
+            street: prev.street || defaultAddr.street || '',
+            city: prev.city || defaultAddr.city || '',
+            state: prev.state || defaultAddr.state || '',
+            zipcode: prev.zipcode || defaultAddr.zip || defaultAddr.zipcode || '',
+            country: prev.country || defaultAddr.country || 'United States',
+            phone: prev.phone || defaultAddr.phone || '',
+          }));
+        }
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }, []);
+
+  const selectSavedAddress = (addr) => {
+    setFormData((prev) => ({
+      ...prev,
+      firstName: addr.firstName || '',
+      lastName: addr.lastName || '',
+      street: addr.street || '',
+      city: addr.city || '',
+      state: addr.state || '',
+      zipcode: addr.zip || addr.zipcode || '',
+      country: addr.country || 'United States',
+      phone: addr.phone || '',
+    }));
+    toast.success(`Autofilled address: ${addr.type || 'Saved Address'}`);
+  };
 
   const onChangeHandler = (event) => {
     const name = event.target.name;
@@ -84,9 +126,7 @@ const PlaceOrder = () => {
       }
 
       switch(method){
-
-        // Api calls for COD
-        case 'cod':
+        case 'cod': {
           const response = await axios.post(backendUrl + '/api/order/place',orderData, {headers:{token}})
           if (response.data.success) {
             setCartItems({})
@@ -94,9 +134,10 @@ const PlaceOrder = () => {
           } else {
             toast.error(response.data.message)
           }
-        break;
+          break;
+        }
 
-        case 'stripe':
+        case 'stripe': {
           const responseStripe = await axios.post(backendUrl + '/api/order/stripe',orderData,{headers:{token}})
           if (responseStripe.data.success) {
             const {session_url} = responseStripe.data
@@ -105,18 +146,18 @@ const PlaceOrder = () => {
             toast.error(responseStripe.data.message)
           }
           break;
+        }
 
-          case 'razorpay':
-
+        case 'razorpay': {
           const responseRazorPay = await axios.post(backendUrl + '/api/order/razorpay',orderData, {headers:{token}})
           if (responseRazorPay.data.success) {
             initPay(responseRazorPay.data.order)
           }
-
           break;
+        }
 
         default: 
-            break;
+          break;
       }
 
     } catch (error) {
@@ -141,6 +182,29 @@ const PlaceOrder = () => {
             </p>
           </div>
 
+          {/* Quick Select Saved Address Bar */}
+          {savedAddresses.length > 0 && (
+            <div className="bg-slate-50 dark:bg-gray-900 border border-premium p-4 rounded-2xl space-y-2">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-gray-400 block">
+                ⚡ 1-Click Autofill Saved Address
+              </span>
+              <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
+                {savedAddresses.map((addr) => (
+                  <button
+                    key={addr.id}
+                    type="button"
+                    onClick={() => selectSavedAddress(addr)}
+                    className="px-3 py-1.5 rounded-xl border border-premium bg-white dark:bg-gray-800 text-xs font-bold text-gray-800 dark:text-gray-200 hover:border-black dark:hover:border-white transition shrink-0 flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  >
+                    <span>{addr.type || 'Address'}</span>
+                    <span className="text-[10px] text-gray-400">({addr.city})</span>
+                    {addr.isDefault && <span className="text-emerald-500 text-[10px]">★ Default</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
@@ -150,7 +214,7 @@ const PlaceOrder = () => {
                   onChange={onChangeHandler} 
                   name="firstName" 
                   value={formData.firstName} 
-                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                   type="text" 
                   placeholder="John" 
                 />
@@ -162,7 +226,7 @@ const PlaceOrder = () => {
                   onChange={onChangeHandler} 
                   name="lastName" 
                   value={formData.lastName} 
-                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                   type="text" 
                   placeholder="Doe" 
                 />
@@ -176,7 +240,7 @@ const PlaceOrder = () => {
                 onChange={onChangeHandler} 
                 name="email" 
                 value={formData.email} 
-                className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                 type="email" 
                 placeholder="john.doe@example.com" 
               />
@@ -189,7 +253,7 @@ const PlaceOrder = () => {
                 onChange={onChangeHandler} 
                 name="street" 
                 value={formData.street} 
-                className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                 type="text" 
                 placeholder="123 Main St, Apt 4B" 
               />
@@ -203,7 +267,7 @@ const PlaceOrder = () => {
                   onChange={onChangeHandler} 
                   name="city" 
                   value={formData.city} 
-                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                   type="text" 
                   placeholder="New York" 
                 />
@@ -215,7 +279,7 @@ const PlaceOrder = () => {
                   onChange={onChangeHandler} 
                   name="state" 
                   value={formData.state} 
-                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                   type="text" 
                   placeholder="NY" 
                 />
@@ -230,7 +294,7 @@ const PlaceOrder = () => {
                   onChange={onChangeHandler} 
                   name="zipcode" 
                   value={formData.zipcode} 
-                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                   type="number" 
                   placeholder="10001" 
                 />
@@ -242,7 +306,7 @@ const PlaceOrder = () => {
                   onChange={onChangeHandler} 
                   name="country" 
                   value={formData.country} 
-                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                  className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                   type="text" 
                   placeholder="United States" 
                 />
@@ -256,7 +320,7 @@ const PlaceOrder = () => {
                 onChange={onChangeHandler} 
                 name="phone" 
                 value={formData.phone} 
-                className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition" 
+                className="w-full px-4 py-3 rounded-xl border border-premium bg-premium-card text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition" 
                 type="number" 
                 placeholder="+1 (555) 000-0000" 
               />
@@ -265,12 +329,10 @@ const PlaceOrder = () => {
         </div>
 
         {/* ------- Right Column: Checkout Summary & Payment Selection ------- */}
-        <div className="w-full lg:w-[420px] flex flex-col justify-between">
-          <div className="space-y-10">
+        <div className="w-full lg:w-[420px] flex flex-col justify-between space-y-8">
+          <div className="space-y-8">
             {/* Cart summary */}
-            <div className="bg-premium-card border-premium rounded-2xl p-6 shadow-premium">
-              <CartTotal />
-            </div>
+            <CartTotal />
 
             {/* Payment options selection */}
             <div className="space-y-4">
@@ -327,12 +389,15 @@ const PlaceOrder = () => {
             </div>
           </div>
 
-          <div className="mt-8">
+          <div>
             <button 
               type="submit" 
-              className="w-full bg-black dark:bg-white text-white dark:text-black font-semibold tracking-wider text-sm py-4 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all duration-300 uppercase cursor-pointer"
+              className="w-full bg-black dark:bg-white text-white dark:text-black font-bold tracking-wider text-sm py-4 rounded-2xl shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 uppercase cursor-pointer flex items-center justify-center gap-2"
             >
-              Place Order
+              <span>Complete & Place Order</span>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
             </button>
           </div>
         </div>

@@ -475,7 +475,7 @@ const SupportAssistant = () => {
 
   return (
     <>
-      <div className="fixed bottom-5 right-5 z-[70] flex flex-col items-end gap-3">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[70] flex flex-col items-end gap-3">
         {isOpen ? (
           <div className="w-[min(92vw,420px)] h-[min(78vh,720px)] rounded-[30px] overflow-hidden border border-white/25 dark:border-white/10 shadow-[0_24px_80px_rgba(15,23,42,0.24)] bg-[linear-gradient(180deg,rgba(255,255,255,0.92),rgba(248,250,252,0.98))] dark:bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(15,23,42,0.98))] backdrop-blur-xl">
             <div className="px-5 py-4 border-b border-black/5 dark:border-white/10 bg-black text-white dark:bg-white dark:text-black">
@@ -551,7 +551,7 @@ const SupportAssistant = () => {
                     placeholder={copy.email}
                     value={ticketForm.email}
                     onChange={(event) => setTicketForm((current) => ({ ...current, email: event.target.value }))}
-                    className="w-full rounded-2xl px-4 py-3 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none"
+                    className="w-full rounded-2xl px-4 py-3 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none focus:outline-none focus:border-black/30 dark:focus:border-white/30"
                   />
                   <input
                     required
@@ -559,13 +559,13 @@ const SupportAssistant = () => {
                     placeholder={copy.subject}
                     value={ticketForm.subject}
                     onChange={(event) => setTicketForm((current) => ({ ...current, subject: event.target.value }))}
-                    className="w-full rounded-2xl px-4 py-3 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none"
+                    className="w-full rounded-2xl px-4 py-3 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none focus:outline-none focus:border-black/30 dark:focus:border-white/30"
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <select
                       value={ticketForm.issueCategory}
                       onChange={(event) => setTicketForm((current) => ({ ...current, issueCategory: event.target.value }))}
-                      className="rounded-2xl px-4 py-3 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none"
+                      className="rounded-2xl px-4 py-3 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none focus:outline-none"
                     >
                       {issueCategories.map((category) => (
                         <option key={category} value={category}>{category}</option>
@@ -574,7 +574,7 @@ const SupportAssistant = () => {
                     <select
                       value={ticketForm.priority}
                       onChange={(event) => setTicketForm((current) => ({ ...current, priority: event.target.value }))}
-                      className="rounded-2xl px-4 py-3 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none"
+                      className="rounded-2xl px-4 py-3 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none focus:outline-none"
                     >
                       {priorities.map((priority) => (
                         <option key={priority} value={priority}>{priority}</option>
@@ -583,7 +583,7 @@ const SupportAssistant = () => {
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-2xl bg-black text-white dark:bg-white dark:text-black py-3 text-sm font-semibold"
+                    className="w-full rounded-2xl bg-black text-white dark:bg-white dark:text-black py-3 text-sm font-semibold focus:outline-none"
                   >
                     {copy.submitTicket}
                   </button>
@@ -627,7 +627,7 @@ const SupportAssistant = () => {
                     }
                   }}
                   placeholder={copy.inputPlaceholder}
-                  className="flex-1 rounded-[24px] px-4 py-3 max-h-32 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none resize-none"
+                  className="flex-1 rounded-[24px] px-4 py-3 max-h-32 border border-black/10 dark:border-white/10 bg-transparent text-sm outline-none focus:outline-none focus:border-black/30 dark:focus:border-white/30 resize-none"
                 />
                 <button
                   onClick={() => sendMessage(input)}
@@ -674,16 +674,15 @@ const SupportAssistant = () => {
 
         <button
           onClick={() => setIsOpen((current) => !current)}
-          className="group flex items-center gap-3 rounded-full bg-black text-white dark:bg-white dark:text-black pl-4 pr-5 py-3 shadow-[0_18px_40px_rgba(15,23,42,0.28)] hover:translate-y-[-2px] transition-all"
+          className="group flex items-center gap-2 rounded-full bg-black text-white dark:bg-white dark:text-black p-3 md:px-4 md:py-2.5 shadow-[0_12px_30px_rgba(0,0,0,0.3)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
           aria-label={copy.open}
         >
-          <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/15 dark:bg-black/10">
-            <span className="absolute inset-0 rounded-full animate-ping bg-white/15 dark:bg-black/10" />
-            <span className="relative text-lg">✦</span>
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/20 dark:bg-black/10 shrink-0">
+            <span className="absolute inset-0 rounded-full animate-ping bg-white/20 dark:bg-black/10 opacity-75" />
+            <span className="relative text-sm">✦</span>
           </span>
-          <span className="text-left">
-            <span className="block text-sm font-semibold">{copy.open}</span>
-            <span className="block text-[11px] opacity-75">{copy.subtitle}</span>
+          <span className="text-xs font-bold tracking-wide hidden md:block">
+            {copy.open}
           </span>
         </button>
       </div>

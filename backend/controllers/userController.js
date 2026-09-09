@@ -135,7 +135,7 @@ const registerUser = async (req, res) => {
     return res.json({ success: true, token })
   } catch (error) {
     console.log(error)
-    return res.json({ success: false, message: 'error.message' })
+    return res.json({ success: false, message: error.message })
   }
 }
 
@@ -152,7 +152,7 @@ const adminLogin = async (req, res) => {
     return res.json({ success: false, message: 'Invalid Credentials' })
   } catch (error) {
     console.log(error)
-    return res.json({ success: false, message: 'error.message' })
+    return res.json({ success: false, message: error.message })
   }
 }
 
@@ -394,4 +394,5 @@ export {
   resetPassword,
   uploadAvatar,
 }
+
 

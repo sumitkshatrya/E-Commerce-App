@@ -79,7 +79,7 @@ const ResetPassword = () => {
               id="newPassword"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="flex-1 px-4 py-3 rounded-xl border border-premium bg-transparent text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition"
+              className="flex-1 px-4 py-3 rounded-xl border border-premium bg-transparent text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition"
               type={showNew ? 'text' : 'password'}
               required
             />
@@ -103,7 +103,7 @@ const ResetPassword = () => {
               id="confirmPassword"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="flex-1 px-4 py-3 rounded-xl border border-premium bg-transparent text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition"
+              className="flex-1 px-4 py-3 rounded-xl border border-premium bg-transparent text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition"
               type={showConfirm ? 'text' : 'password'}
               required
             />

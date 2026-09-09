@@ -48,7 +48,7 @@ const ForgotPassword = () => {
             id="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-premium bg-transparent text-sm outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition"
+            className="w-full px-4 py-3 rounded-xl border border-premium bg-transparent text-sm outline-none focus:outline-none focus:border-black/50 dark:focus:border-white/50 focus:ring-2 focus:ring-black/5 dark:focus:ring-white/10 transition"
             type="email"
             placeholder="john.doe@example.com"
             required
