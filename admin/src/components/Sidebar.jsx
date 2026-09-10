@@ -26,7 +26,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
                 <img src={assets.logo} className="w-6 h-auto brightness-200 filter" alt="Logo" />
               </div>
               <div>
-                <h2 className="font-bold text-sm text-gray-900 leading-tight">Forever Admin</h2>
+                <h2 className="font-bold text-sm text-gray-900 leading-tight">ZenTra Admin</h2>
                 <p className="text-[11px] font-semibold text-gray-400">Operations Suite</p>
               </div>
             </div>
