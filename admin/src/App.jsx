@@ -2,9 +2,6 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 
-export const backendUrl = import.meta.env.VITE_BACKENDURL;
-export const currency = "$";
-
 import Add from "./pages/Add";
 import List from "./pages/List";
 import Orders from "./pages/Orders";
