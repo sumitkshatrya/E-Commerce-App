@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { assets } from '../assets/assets'
 import axios from 'axios'
 import { backendUrl } from '../constants/adminConstants'
 import { toast } from 'react-toastify'
